@@ -1,11 +1,11 @@
 # frozen_string_literal: true
 
 # Meldet die Time-Autopilot-Werkzeuge beim MCP-Server von redmine_mcp_plugin
-# an. Dessen Werkzeugliste ist bewusst fest (RedmineMcpPlugin::Registry.all);
-# solange es keine offizielle Schnittstelle für andere Plugins gibt, hängt
-# Time Autopilot seine Werkzeuge hinten an. Läuft bei jedem Laden der Plugins
-# (init.rb, in Redmines to_prepare) – nach einem Neuladen im Development-Modus
-# werden die Klassen neu definiert.
+# an: über dessen Schnittstelle Registry.register (seit Dezember 2026). Ältere
+# Stände haben eine feste Werkzeugliste (RedmineMcpPlugin::Registry.all); dort
+# hängt Time Autopilot seine Werkzeuge hinten an. Läuft bei jedem Laden der
+# Plugins (init.rb, in Redmines to_prepare) – nach einem Neuladen im
+# Development-Modus werden die Klassen neu definiert.
 module TimeAutopilotMcp
   module Registration
     module_function
@@ -21,8 +21,9 @@ module TimeAutopilotMcp
       silence_warnings { load File.expand_path('tools.rb', __dir__) }
       registry = RedmineMcpPlugin::Registry
       if registry.respond_to?(:register)
-        # Offizielle Schnittstelle, falls redmine_mcp_plugin sie anbietet
-        TimeAutopilotMcp::Tools::ALL.each { |tool| registry.register(tool) }
+        # Offizielle Schnittstelle; plugin: zeigt auf der Einstellungsseite
+        # des MCP-Plugins, woher die Werkzeuge kommen
+        registry.register(*TimeAutopilotMcp::Tools::ALL, plugin: :redmine_time_autopilot)
       else
         registry.singleton_class.prepend(Extension) unless registry.singleton_class < Extension
       end

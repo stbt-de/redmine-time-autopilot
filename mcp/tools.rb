@@ -23,10 +23,42 @@ module TimeAutopilotMcp
 
     class Base < RedmineMcpPlugin::Tools::Base
       # Recht je Werkzeug: die DSL des MCP-Plugins speichert es an der Klasse
-      # selbst, Unterklassen erben es nicht – daher hier für jede setzen
+      # selbst, Unterklassen erben es nicht – daher hier für jede setzen.
+      #
+      # Das MCP-Plugin ordnet jedes Recht einer OAuth-Stufe zu und lehnt beim
+      # Anmelden (Registry.register) ein lesendes Werkzeug mit einem
+      # Schreibrecht ab. Lesende Werkzeuge verlangen deshalb das Leserecht
+      # view_time_entries (ein Lese-Token reicht); schreibende setzen mit
+      # `write true` selbst log_time. Unabhängig vom Token muss die Rolle der
+      # Person Aufwand buchen dürfen (role_allows_logging?) – ohne dieses Recht
+      # gibt es Time Autopilot nicht.
       def self.inherited(tool)
         super
-        tool.permission :log_time
+        tool.permission :view_time_entries
+      end
+
+      class << self
+        # Schreibend: braucht das Schreibrecht, auch als OAuth-Scope
+        def write(*args)
+          permission :log_time if args.first == true
+          super
+        end
+
+        def available_to?(user, oauth_scopes:)
+          super && role_allows_logging?(user, oauth_scopes)
+        end
+
+        # Darf die Rolle Aufwand buchen? Ohne die Einengung durch die Scopes
+        # des Tokens geprüft, damit ein Lese-Token die lesenden Werkzeuge behält.
+        def role_allows_logging?(user, oauth_scopes)
+          role_allows?(user, oauth_scopes: oauth_scopes, permissions: [:log_time])
+        end
+      end
+
+      def run(arguments)
+        return refusal unless self.class.role_allows_logging?(user, oauth_scopes)
+
+        super
       end
 
       private

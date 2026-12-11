@@ -123,15 +123,17 @@ Redmine's permissions:
 (Redmine 6.1 or later) installed, Time Autopilot adds its tools to that plugin's MCP
 endpoint: `time_week`, `time_answer`, `time_book`, `time_upload`, `time_rules`,
 `time_save_rule`, `time_delete_rule`, `time_search_issues`. No second MCP server and no second key – they run as the signed-in
-user, need *Log spent time*, and follow the MCP plugin's OAuth scopes. The writing tools
+user, need *Log spent time* in the user's role, and follow the MCP plugin's OAuth scopes
+(`view_time_entries` for the reading tools, `log_time` for the writing ones – tick
+`log_time` under the MCP plugin's sign-in scopes). The writing tools
 (`time_answer`, `time_book`, `time_upload`, `time_save_rule`, `time_delete_rule`) only appear when the MCP plugin is not in
 read-only mode; `time_book` is described so that agents only call it after an explicit
 okay. An agent can then show the week in a chat, take the answers and book.
 
-redmine_mcp_plugin has no official way yet for other plugins to add tools; Time
-Autopilot appends them to its tool list (and switches to an official `register` method
-as soon as there is one). Tested with the version pinned in `dev/run-tests.sh`
-(`WITH_MCP=1 dev/run-tests.sh`).
+The tools are registered through redmine_mcp_plugin's `Registry.register` (December 2026
+or later), so its settings page shows them as coming from Time Autopilot; with an older
+version of the MCP plugin they are appended to its tool list. Tested with the version
+pinned in `dev/run-tests.sh` (`WITH_MCP=1 dev/run-tests.sh`).
 
 ## Installation
 

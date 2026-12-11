@@ -77,7 +77,37 @@ class McpToolsTest < ActiveSupport::TestCase
     skip 'ohne redmine_mcp_plugin' unless MCP_INSTALLED
 
     assert_empty tool_names(user_without_projects).grep(/\Atime_/)
-    assert(TimeAutopilotMcp::Tools::ALL.all? { |tool| tool.mcp_permission == :log_time })
+    assert(TimeAutopilotMcp::Tools::ALL.all? { |tool| tool.mcp_permission.present? })
+  end
+
+  # Regression (Dezember 2026): redmine_mcp_plugin prüft beim Anmelden, dass ein
+  # lesendes Werkzeug kein Schreibrecht angibt. Alle Werkzeuge standen auf
+  # log_time – mit dem neuen Stand brach der Start von Redmine ab
+  # ("TimeWeek is a read tool but declares the write permission log_time").
+  def test_lesende_werkzeuge_verlangen_ein_leserecht_schreibende_das_buchen
+    skip 'ohne redmine_mcp_plugin' unless MCP_INSTALLED
+
+    read, write = TimeAutopilotMcp::Tools::ALL.partition { |tool| !tool.write? }
+    assert_equal %w[time_rules time_search_issues time_week], read.map(&:tool_name).sort
+    assert(read.all? { |tool| tool.mcp_permission == :view_time_entries })
+    assert(write.all? { |tool| tool.mcp_permission == :log_time })
+    return unless RedmineMcpPlugin::Registry.respond_to?(:register)
+
+    assert_nothing_raised { RedmineMcpPlugin::Registry.register(*TimeAutopilotMcp::Tools::ALL, plugin: :redmine_time_autopilot) }
+    assert_equal 'redmine_time_autopilot', RedmineMcpPlugin::Registry.source_of(TimeAutopilotMcp::Tools::TimeWeek)
+  end
+
+  # Wer Zeiten sehen, aber nicht buchen darf, bekommt auch die lesenden
+  # Werkzeuge nicht: Time Autopilot setzt "Aufwand buchen" voraus
+  def test_leserecht_allein_reicht_nicht
+    skip 'ohne redmine_mcp_plugin' unless MCP_INSTALLED
+
+    Role.all.each { |role| role.remove_permission!(:log_time) }
+    assert @jsmith.allowed_to?(:view_time_entries, nil, global: true)
+    assert_not @jsmith.allowed_to?(:log_time, nil, global: true)
+    assert_empty tool_names(@jsmith).grep(/\Atime_/)
+    result = TimeAutopilotMcp::Tools::TimeWeek.call(server_context: { user: @jsmith, auth: { mode: :api_key } })
+    assert result.error?
   end
 
   def test_hochladen_beantworten_buchen

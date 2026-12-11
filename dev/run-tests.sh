@@ -7,7 +7,7 @@ set -euo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"
 version="${REDMINE_VERSION:-7.0}"
 # Getesteter Stand von https://github.com/joaoperfig/redmine_mcp_plugin
-mcp_ref="${MCP_PLUGIN_REF:-300e927cecf21cb34b2901ff5a3bfbf743d15e69}"
+mcp_ref="${MCP_PLUGIN_REF:-37bbc88d1a0de5df90eb8e52c05ae144de0fe214}"
 if [[ -n "${WITH_MCP:-}" ]]; then
   image="redmine-time-autopilot-test:$version-mcp"
   build_args=(--build-arg "MCP_PLUGIN_REF=$mcp_ref")
