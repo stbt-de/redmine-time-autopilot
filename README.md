@@ -36,15 +36,12 @@ click. Nothing is booked without you.
   fails stays a draft and is reported.
 - **Your own entries next to it** – the right column of the page logs time by hand (calls,
   meetings, anything no agent sees) and lists what is logged this week.
-- **Working hours per weekday** under *My account* (administrators: in the user's
-  settings), e.g. Monday–Thursday 8 h, Friday 6 h. They set the daily targets on the page
-  and in the *Weekly hours* block.
-- **Blocks for My page** – *Log time* (find an issue, pick a duration, log without leaving
-  the page, undo) and *Weekly hours* (logged per day against the working hours, step
-  through weeks, pick a colleague; shows what is still waiting as a proposal). Until
-  Dashboard Blocks 1.3 these were part of
-  [Dashboard Blocks](https://github.com/stbt-de/redmine-dashboard-blocks); the block names
-  are unchanged, so existing arrangements and settings stay.
+- **Block for My page** – *Log time*: find an issue, pick a duration, log without leaving
+  the page, undo.
+- **Daily targets with [Work Hours](https://github.com/stbt-de/redmine-work-hours)** – if
+  that plugin is installed, the working hours per weekday set there give the daily targets
+  on the page, and its *Weekly hours* block shows what is still waiting as a proposal.
+  Without it the page has no targets; booking works the same.
 - **Spent time** gets a link to the page, with the hours waiting as proposals.
 
 The page is called *Time* (*Zeiten* in German) and sits in the top menu for everyone who
@@ -59,15 +56,13 @@ drafts are per person.
 
 ![The week: questions and proposals on the left, own entries on the right](docs/screenshots/week.png)
 
-| Rules | Working hours (My account) |
-| --- | --- |
-| ![Rules as sentences](docs/screenshots/rules.png) | ![Working hours per weekday](docs/screenshots/working-hours.png) |
+![Rules as sentences](docs/screenshots/rules.png)
 
 ![Issue of the month: subject template with placeholders, preview of the next months](docs/screenshots/monthly-rule.png)
 
-| Log time (My page) | Weekly hours (My page) | Mobile |
-| --- | --- | --- |
-| ![Log time](docs/screenshots/log-time.png) | ![Weekly hours](docs/screenshots/weekly-hours.png) | <img src="docs/screenshots/mobile-week.png" width="260" alt="The week on mobile"> |
+| Log time (My page) | Mobile |
+| --- | --- |
+| ![Log time](docs/screenshots/log-time.png) | <img src="docs/screenshots/mobile-week.png" width="260" alt="The week on mobile"> |
 
 ## Sending drafts
 
@@ -142,7 +137,12 @@ pinned in `dev/run-tests.sh` (`WITH_MCP=1 dev/run-tests.sh`).
 3. Restart Redmine.
 
 Requires Redmine 6.0 or later. Coming from Dashboard Blocks 1.3: install Time Autopilot,
-then update Dashboard Blocks to 2.0 – the time blocks and working hours carry over.
+then update Dashboard Blocks to 2.0 – the *Log time* block carries over.
+
+**Updating from 0.2:** working hours per weekday and the *Weekly hours* block moved to
+[Work Hours](https://github.com/stbt-de/redmine-work-hours). Install Work Hours together
+with this update: working hours that are set and the blocks on *My page* stay as they are.
+Without Work Hours the *Weekly hours* block and the daily targets are gone.
 Uninstall with
 `bundle exec rake redmine:plugins:migrate NAME=redmine_time_autopilot VERSION=0 RAILS_ENV=production`.
 
@@ -159,7 +159,8 @@ The interface is available in English and German.
 
 `dev/run-tests.sh` runs the tests against a fresh Redmine 7.0 in Docker,
 `REDMINE_VERSION=6.0 dev/run-tests.sh` against 6.0, `WITH_MCP=1 dev/run-tests.sh` together
-with redmine_mcp_plugin (MCP tools).
+with redmine_mcp_plugin (MCP tools), `WITH_WORK_HOURS=1 dev/run-tests.sh` together with
+Work Hours from the neighbouring folder.
 
 ## Built with AI assistance
 

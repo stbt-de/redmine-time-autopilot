@@ -1,0 +1,15 @@
+<%# Unter dem Block „Wochenstunden“ von Work Hours (Hook
+    view_work_hours_my_week_bottom): was in dieser Woche als Vorschlag noch
+    aufs Buchen wartet – nur in der eigenen Woche %>
+<% pending = RedmineTimeAutopilot::Week.new(User.current, week: week.start.iso8601) %>
+<% if pending.entries.any? || pending.questions.any? %>
+  <p class="ta-mw-pending">
+    <span>
+      <% parts = [] %>
+      <% parts << l(:text_time_autopilot_widget_ready, hours: time_autopilot_hours(pending.entries.sum(&:hours))) if pending.entries.any? %>
+      <% parts << l(:text_time_autopilot_week_questions, count: pending.questions.size) if pending.questions.any? %>
+      <%= parts.join(' · ') %>
+    </span>
+    <%= link_to l(:button_time_autopilot_open_week), time_autopilot_path(week: week.start.iso8601) %>
+  </p>
+<% end %>

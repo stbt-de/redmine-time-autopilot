@@ -2,7 +2,6 @@ de:
   my:
     blocks:
       quick_time_entry: Zeit buchen
-      my_week: Wochenstunden
 
   label_time_autopilot: "Zeiten"
   label_time_autopilot_tab_week: "Woche"
@@ -117,30 +116,13 @@ de:
   error_time_autopilot_unknown_placeholder: "kennt %{names} nicht – möglich sind {project}, {year}, {month}, {month_number}"
   error_time_autopilot_template_without_month: "braucht {year} und {month} oder {month_number}, sonst hieße jedes Ticket gleich"
 
-  # Widgets „Zeit buchen“ und „Wochenstunden“ (bis 1.3 in Dashboard Blocks)
+  # Widget „Zeit buchen“ (bis 1.3 in Dashboard Blocks)
   label_time_autopilot_today: "Heute:"
   label_time_autopilot_search_placeholder: "#Nummer, Titel oder Projekt"
   label_time_autopilot_no_match: Kein offenes Ticket gefunden, auf das du Zeit buchen kannst.
   label_time_autopilot_recent: Zuletzt gebucht
   label_time_autopilot_open_form: Im vollständigen Formular buchen
   label_time_autopilot_not_allowed: Du darfst in keinem Projekt Aufwand buchen.
-  label_time_autopilot_week_total: "%{total} von %{target}"
-  label_time_autopilot_week_target: Wochenziel (Stunden)
-  label_time_autopilot_week_chart: Gebuchte Stunden je Tag
-  label_time_autopilot_week_top_project: "Meiste Zeit: %{project} (%{hours})"
-  label_time_autopilot_week_entries: Buchungen ansehen
-  label_time_autopilot_week_previous: Vorige Woche
-  label_time_autopilot_week_next: Nächste Woche
-  label_time_autopilot_week_current: Diese Woche
-  label_time_autopilot_week_number: "KW %{number}"
-  label_time_autopilot_week_user: Stunden von
-  label_time_autopilot_week_of: "Wochenstunden: %{name}"
-  label_time_autopilot_work_hours: Arbeitszeit
-  label_time_autopilot_work_hours_of: "Arbeitszeit von %{name} (Stunden je Tag)"
-  label_time_autopilot_day_target: "Ziel %{hours}"
-  text_time_autopilot_work_hours: Das Wochenziel ist die Summe. Tage mit 0 gelten als frei. Gilt für alle, die diese Woche ansehen.
-  text_time_autopilot_work_hours_fixed: "Das Wochenziel folgt der Arbeitszeit von %{name}. Ändern können das %{name} selbst und Admins."
-  date_format_time_autopilot_day: "%d.%m."
   label_time_autopilot_other_duration: Andere
   label_time_autopilot_other_duration_hint: "Andere Dauer, z. B. 1:45 oder 0,75"
   button_time_autopilot_log: Buchen
@@ -155,11 +137,7 @@ de:
 
   label_time_autopilot_work_hours_own: "Deine Arbeitszeit"
   label_time_autopilot_timelog_link_waiting: "Zeiten: %{hours} h offen"
-  button_time_autopilot_change_work_hours: "Ändern"
   button_time_autopilot_open_week: "Woche ansehen"
-  text_time_autopilot_work_hours_info: "Stunden je Wochentag, z. B. Mo–Do 8, Fr 6. Daraus kommen Tagesziel und Wochenziel in „Zeiten“ und im Widget „Wochenstunden“. Leer lassen, wenn du kein festes Ziel willst."
-  text_time_autopilot_work_hours_own: "Das Ziel kommt aus deiner Arbeitszeit."
-  text_time_autopilot_work_hours_hint: "Oder Arbeitszeit je Wochentag festlegen"
   text_time_autopilot_widget_ready: "%{hours} vorgeschlagen"
   label_time_autopilot_unknown_source: "Absender ohne Namen"
 

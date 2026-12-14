@@ -20,12 +20,6 @@ module TimeAutopilotHelper
     l_hours_short(hours)
   end
 
-  # Wo die Arbeitszeit einer Person gepflegt wird: eigene in „Mein Konto“,
-  # fremde (nur Admins) in der Benutzerverwaltung
-  def time_autopilot_work_hours_path(person, own)
-    own ? my_account_path(anchor: 'ta-work-hours') : edit_user_path(person, anchor: 'ta-work-hours')
-  end
-
   # Stunden ohne überflüssige Nullen, mit Komma je nach Sprache: 1,75 · 0,5 · 2
   def ta_hours(hours)
     number_with_precision(hours.to_f, precision: 2, strip_insignificant_zeros: true)

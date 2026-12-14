@@ -2,7 +2,6 @@ en:
   my:
     blocks:
       quick_time_entry: Log time
-      my_week: Weekly hours
 
   label_time_autopilot: "Time"
   label_time_autopilot_tab_week: "Week"
@@ -117,30 +116,13 @@ en:
   error_time_autopilot_unknown_placeholder: "doesn't know %{names} – possible are {project}, {year}, {month}, {month_number}"
   error_time_autopilot_template_without_month: "needs {year} and {month} or {month_number}, otherwise every issue would have the same subject"
 
-  # Widgets „Zeit buchen“ und „Wochenstunden“ (bis 1.3 in Dashboard Blocks)
+  # Widget „Zeit buchen“ (bis 1.3 in Dashboard Blocks)
   label_time_autopilot_today: "Today:"
   label_time_autopilot_search_placeholder: "#number, subject or project"
   label_time_autopilot_no_match: No open issue found that you can log time on.
   label_time_autopilot_recent: Recently logged
   label_time_autopilot_open_form: Log in the full form
   label_time_autopilot_not_allowed: You are not allowed to log time in any project.
-  label_time_autopilot_week_total: "%{total} of %{target}"
-  label_time_autopilot_week_target: Weekly target (hours)
-  label_time_autopilot_week_chart: Hours logged per day
-  label_time_autopilot_week_top_project: "Most time: %{project} (%{hours})"
-  label_time_autopilot_week_entries: View entries
-  label_time_autopilot_week_previous: Previous week
-  label_time_autopilot_week_next: Next week
-  label_time_autopilot_week_current: This week
-  label_time_autopilot_week_number: "Week %{number}"
-  label_time_autopilot_week_user: Hours of
-  label_time_autopilot_week_of: "Weekly hours: %{name}"
-  label_time_autopilot_work_hours: Working hours
-  label_time_autopilot_work_hours_of: "Working hours of %{name} (per day)"
-  label_time_autopilot_day_target: "Target %{hours}"
-  text_time_autopilot_work_hours: The weekly target is the sum. Days with 0 count as days off. Applies to everyone viewing this week.
-  text_time_autopilot_work_hours_fixed: "The weekly target follows the working hours of %{name}. Only %{name} and administrators can change them."
-  date_format_time_autopilot_day: "%b %-d"
   label_time_autopilot_other_duration: Other
   label_time_autopilot_other_duration_hint: "Other duration, e.g. 1:45 or 0.75"
   button_time_autopilot_log: Log
@@ -155,11 +137,7 @@ en:
 
   label_time_autopilot_work_hours_own: "Your working hours"
   label_time_autopilot_timelog_link_waiting: "Time: %{hours} h open"
-  button_time_autopilot_change_work_hours: "Change"
   button_time_autopilot_open_week: "Open week"
-  text_time_autopilot_work_hours_info: "Hours per weekday, e.g. Mon–Thu 8, Fri 6. Daily and weekly targets in Time and the Weekly hours widget come from here. Leave empty for no fixed target."
-  text_time_autopilot_work_hours_own: "The target comes from your working hours."
-  text_time_autopilot_work_hours_hint: "Or set working hours per weekday"
   text_time_autopilot_widget_ready: "%{hours} proposed"
   label_time_autopilot_unknown_source: "Unnamed sender"
 

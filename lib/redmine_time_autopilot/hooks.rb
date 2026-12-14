@@ -1,11 +1,16 @@
 # frozen_string_literal: true
 
 module RedmineTimeAutopilot
-  # Stylesheet und Script der Widgets nur auf „Meine Seite“; Arbeitszeit in
-  # „Mein Konto“ und in der Benutzerverwaltung; Link auf „Aufgewendete Zeit“
+  # Stylesheet und Script der Widgets nur auf „Meine Seite“; Link auf
+  # „Aufgewendete Zeit“; wartende Vorschläge unter dem Block „Wochenstunden“
+  # von Work Hours
   class Hooks < Redmine::Hook::ViewListener
-    render_on :view_my_account_preferences, partial: 'time_autopilot/work_hours_fields'
-    render_on :view_users_form_preferences, partial: 'time_autopilot/work_hours_fields'
+    def view_work_hours_my_week_bottom(context = {})
+      week = context[:week]
+      return '' unless week&.own? && User.current.allowed_to_globally?(:log_time)
+
+      context[:hook_caller].send(:render, partial: 'time_autopilot/week_pending', locals: { week: week })
+    end
 
     def view_layouts_base_html_head(context = {})
       controller = context[:controller]

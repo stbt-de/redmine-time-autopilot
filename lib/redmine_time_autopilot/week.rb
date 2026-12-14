@@ -144,9 +144,9 @@ module RedmineTimeAutopilot
       end
     end
 
-    # Tagesziel aus der Arbeitszeit der Person (Mein Konto)
+    # Tagesziel aus der Arbeitszeit der Person (Mein Konto, Plugin Work Hours)
     def target_for(date)
-      @schedule = WorkSchedule.new(user).hours unless defined?(@schedule)
+      @schedule = WorkHours.schedule(user) unless defined?(@schedule)
       @schedule && @schedule[date.cwday]
     end
 

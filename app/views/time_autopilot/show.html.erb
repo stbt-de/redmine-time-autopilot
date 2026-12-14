@@ -37,10 +37,11 @@
 <p class="ta-legend">
   <span><i class="is-logged"></i><%= l(:text_time_autopilot_legend_logged, hours: ta_hours(week.logged_hours)) %></span>
   <span><i class="is-ready"></i><%= l(:text_time_autopilot_legend_ready, hours: ta_hours(week.ready_hours)) %></span>
+  <%# Arbeitszeit je Wochentag kommt aus dem Plugin Work Hours %>
   <% if week.target_hours.positive? %>
-    <span><%= l(:text_time_autopilot_legend_target, hours: ta_hours(week.target_hours)) %> · <%= link_to l(:label_time_autopilot_work_hours_own), my_account_path(anchor: 'ta-work-hours') %></span>
-  <% else %>
-    <span><%= link_to l(:text_time_autopilot_set_work_hours), my_account_path(anchor: 'ta-work-hours') %></span>
+    <span><%= l(:text_time_autopilot_legend_target, hours: ta_hours(week.target_hours)) %> · <%= link_to l(:label_time_autopilot_work_hours_own), my_account_path(anchor: 'work-hours') %></span>
+  <% elsif RedmineTimeAutopilot::WorkHours.installed? %>
+    <span><%= link_to l(:text_time_autopilot_set_work_hours), my_account_path(anchor: 'work-hours') %></span>
   <% end %>
 </p>
 
